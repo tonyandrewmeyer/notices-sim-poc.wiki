@@ -2,6 +2,8 @@
 
 *In all cases, *Abort* is not visible to wait-change*.
 
+*In **some** cases, *Done* is not visible to wait-change, and it's not yet clear why.*
+
 ## start, stop, restart, replan
 
 ```mermaid
