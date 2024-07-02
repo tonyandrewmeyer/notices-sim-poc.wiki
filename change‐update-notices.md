@@ -26,18 +26,21 @@ flowchart LR;
 
 ```mermaid
 flowchart TD;
+    subgraph perform-check-1
     Hold-->Doing;
     Doing-- fail threshold is passed -->Abort;
     Abort-->Error;
-    Error-- new change -->Hold2;
+    end
+    subgraph recover-check-1
     Hold2[Hold]-->Doing2;
     Doing2[Doing]-- check passes --> Done2;
-    Done2[Done]-- new change -->Hold3;
+    end
+    subgraph perform-check-2
     Hold3[Hold]-->Doing3;
     Doing3[Doing]-- fail threshold is passed -->Abort3;
     Abort3[Abort]-->Error3;
-    Error3[Error]-- new change -->Hold4;
-    Hold4[Hold]-->Doing4[Doing];
-    Doing4-- check passes --> Done4;
-    Done4[Done]-- new change -->Hold5[...];
+    end
+    Error-.->Hold2;
+    Done2[Done]-.->Hold3;
+    Error3[Error]-.->Hold5[...];
 ```
