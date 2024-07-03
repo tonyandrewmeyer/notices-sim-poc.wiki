@@ -4,6 +4,8 @@
 
 *In **some** cases, *Hold* is not visible to wait-change, and it's not yet clear why.*
 
+TODO: aborting checks via removing them from the plan.
+
 ## start, stop, restart, replan
 
 ```mermaid
